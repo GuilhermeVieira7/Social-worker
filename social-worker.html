@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana Silva — Assistência Social</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #faf8f5;
+            --warm-white: #ffffff;
+            --soft-grey: #e8e6e3;
+            --text-dark: #2d2d2d;
+            --text-mid: #5a5a5a;
+            --text-light: #8a8a8a;
+            --blue-soft: #7ba3bc;
+            --blue-light: #a8c5d6;
+            --terracotta: #c98474;
+            --terracotta-light: #e5b3a8;
+            --green-sage: #a8b5a0;
+            --green-light: #c8d3c2;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Crimson Pro', serif;
+            font-weight: 500;
+            line-height: 1.3;
+            color: var(--text-dark);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 25px 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--soft-grey);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-mid);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue-soft);
+        }
+
+        /* Hero - Soft & Welcoming */
+        .hero {
+            padding: 140px 40px 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-greeting {
+            font-size: 1rem;
+            color: var(--blue-soft);
+            margin-bottom: 25px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.2rem);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--text-mid);
+            line-height: 1.8;
+            margin-bottom: 45px;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--blue-soft);
+            color: var(--warm-white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(123, 163, 188, 0.2);
+        }
+
+        .hero-cta:hover {
+            background: var(--blue-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(123, 163, 188, 0.3);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-image {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-accent {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 150px;
+            height: 150px;
+            background: var(--terracotta-light);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* About - Two Column */
+        .about {
+            padding: 120px 40px;
+            background: var(--warm-white);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 0.4fr 1fr;
+            gap: 100px;
+            align-items: start;
+        }
+
+        .section-label {
+            position: sticky;
+            top: 140px;
+        }
+
+        .section-label span {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .section-label h2 {
+            font-size: 2.5rem;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .about-content p {
+            font-size: 1.05rem;
+            color: var(--text-mid);
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .about-values {
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .value-item {
+            padding: 30px;
+            background: var(--cream);
+            border-radius: 12px;
+            border-left: 3px solid var(--green-sage);
+        }
+
+        .value-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .value-item p {
+            font-size: 0.95rem;
+            color: var(--text-mid);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Services - Card Layout */
+        .services {
+            padding: 120px 40px;
+            background: var(--cream);
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 80px;
+        }
+
+        .services-header span {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .services-header h2 {
+            font-size: 3rem;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .services-header p {
+            font-size: 1.1rem;
+            color: var(--text-mid);
+            line-height: 1.8;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .service-card {
+            background: var(--warm-white);
+            padding: 45px 35px;
+            border-radius: 16px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+            border-color: var(--soft-grey);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--blue-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+
+        .service-card:nth-child(2) .service-icon {
+            background: var(--terracotta-light);
+        }
+
+        .service-card:nth-child(3) .service-icon {
+            background: var(--green-light);
+        }
+
+        .service-card:nth-child(4) .service-icon {
+            background: var(--green-light);
+        }
+
+        .service-card:nth-child(5) .service-icon {
+            background: var(--blue-light);
+        }
+
+        .service-card:nth-child(6) .service-icon {
+            background: var(--terracotta-light);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .service-card p {
+            font-size: 0.98rem;
+            color: var(--text-mid);
+            line-height: 1.7;
+        }
+
+        /* Approach - Split Layout */
+        .approach {
+            padding: 120px 40px;
+            background: var(--warm-white);
+        }
+
+        .approach-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .approach-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .approach-image img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .approach-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .approach-content p {
+            font-size: 1.05rem;
+            color: var(--text-mid);
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .approach-steps {
+            margin-top: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .step {
+            display: flex;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .step-number {
+            width: 45px;
+            height: 45px;
+            background: var(--blue-soft);
+            color: var(--warm-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .step-content p {
+            font-size: 0.95rem;
+            color: var(--text-mid);
+            margin: 0;
+        }
+
+        /* Testimonials - Gentle Cards */
+        .testimonials {
+            padding: 120px 40px;
+            background: var(--cream);
+        }
+
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .testimonials-header span {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .testimonials-header h2 {
+            font-size: 3rem;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .testimonial {
+            background: var(--warm-white);
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .testimonial-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-mid);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--blue-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .author-info h5 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .author-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Contact - Simple & Clear */
+        .contact {
+            padding: 120px 40px;
+            background: var(--warm-white);
+        }
+
+        .contact-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 3.2rem;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .contact-intro {
+            font-size: 1.15rem;
+            color: var(--text-mid);
+            line-height: 1.8;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .contact-option {
+            padding: 35px 25px;
+            background: var(--cream);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--blue-soft);
+            color: var(--warm-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin: 0 auto 20px;
+        }
+
+        .contact-option h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .contact-option a {
+            color: var(--blue-soft);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .contact-option a:hover {
+            color: var(--text-dark);
+        }
+
+        .contact-cta {
+            display: inline-block;
+            padding: 18px 50px;
+            background: var(--terracotta);
+            color: var(--warm-white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(201, 132, 116, 0.25);
+        }
+
+        .contact-cta:hover {
+            background: var(--terracotta-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(201, 132, 116, 0.35);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 40px 40px;
+            background: var(--cream);
+            border-top: 1px solid var(--soft-grey);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+
+        .footer-about h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .footer-about p {
+            color: var(--text-mid);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .footer-column h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: var(--text-mid);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--blue-soft);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 35px;
+            border-top: 1px solid var(--soft-grey);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .section-label {
+                position: static;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .approach-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-options {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 0;
+            }
+
+            .nav-container {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 20px 60px;
+            }
+
+            .about,
+            .services,
+            .approach,
+            .testimonials,
+            .contact {
+                padding: 80px 20px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-values {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image img,
+            .approach-image img {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">Ana Silva</div>
+            <ul class="nav-links">
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#abordagem">Abordagem</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-greeting">Olá, eu sou Ana Silva</div>
+            <h1>Assistência social com escuta e cuidado</h1>
+            <p class="hero-description">
+                Trabalho para garantir que cada pessoa tenha acesso aos seus direitos e possa construir 
+                um caminho de autonomia e dignidade. Com empatia e profissionalismo.
+            </p>
+            <a href="#contato" class="hero-cta">Agendar conversa</a>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80" alt="Atendimento humanizado">
+            </div>
+            <div class="hero-accent"></div>
+        </div>
+    </section>
+
+    <section id="sobre" class="about">
+        <div class="about-container">
+            <div class="section-label">
+                <span>Sobre mim</span>
+                <h2>Quem sou</h2>
+            </div>
+            <div class="about-content">
+                <h3>Uma trajetória dedicada ao cuidado com pessoas</h3>
+                <p>
+                    Sou assistente social há mais de 10 anos, formada pela Universidade Federal, com especialização 
+                    em direitos humanos e políticas públicas. Meu trabalho é construído na escuta ativa, 
+                    no respeito à individualidade e na busca por soluções reais.
+                </p>
+                <p>
+                    Acredito que cada situação é única e merece atenção personalizada. Por isso, trabalho 
+                    de forma próxima, conectando pessoas aos recursos disponíveis e apoiando na construção 
+                    de caminhos sustentáveis de autonomia.
+                </p>
+
+                <div class="about-values">
+                    <div class="value-item">
+                        <h4>Ética profissional</h4>
+                        <p>Sigilo absoluto e conduta pautada pelos princípios do serviço social</p>
+                    </div>
+                    <div class="value-item">
+                        <h4>Escuta ativa</h4>
+                        <p>Tempo e espaço para compreender cada história com profundidade</p>
+                    </div>
+                    <div class="value-item">
+                        <h4>Compromisso social</h4>
+                        <p>Atuação voltada à garantia de direitos e promoção da cidadania</p>
+                    </div>
+                    <div class="value-item">
+                        <h4>Acolhimento</h4>
+                        <p>Ambiente seguro e respeitoso para todas as pessoas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="services">
+        <div class="services-container">
+            <div class="services-header">
+                <span>O que ofereço</span>
+                <h2>Serviços</h2>
+                <p>
+                    Atendimento personalizado focado em orientação, encaminhamento e acompanhamento 
+                    de situações que envolvem direitos sociais e vulnerabilidades.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🤝</div>
+                    <h3>Orientação Social</h3>
+                    <p>
+                        Esclarecimento sobre direitos sociais, benefícios assistenciais e 
+                        caminhos para acessar políticas públicas.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3>Laudos e Pareceres</h3>
+                    <p>
+                        Elaboração de estudos sociais, relatórios e pareceres técnicos 
+                        para processos jurídicos e administrativos.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">👨‍👩‍👧</div>
+                    <h3>Questões Familiares</h3>
+                    <p>
+                        Mediação e orientação em situações que envolvem dinâmicas familiares, 
+                        guarda e convivência.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Situações de Vulnerabilidade</h3>
+                    <p>
+                        Acompanhamento de pessoas em situação de rua, violência doméstica 
+                        ou outras vulnerabilidades sociais.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💼</div>
+                    <h3>Inserção em Programas</h3>
+                    <p>
+                        Orientação e encaminhamento para programas sociais, cursos profissionalizantes 
+                        e oportunidades de geração de renda.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>Acompanhamento Contínuo</h3>
+                    <p>
+                        Suporte em processos de longo prazo, com encontros regulares e 
+                        monitoramento de encaminhamentos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="abordagem" class="approach">
+        <div class="approach-container">
+            <div class="approach-image">
+                <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=800&q=80" alt="Abordagem profissional">
+            </div>
+            <div class="approach-content">
+                <h2>Como trabalho</h2>
+                <p>
+                    Minha abordagem é baseada na construção de vínculos de confiança e no respeito à 
+                    autonomia de cada pessoa. Não trabalho com soluções prontas, mas com caminhos 
+                    construídos em conjunto.
+                </p>
+
+                <div class="approach-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Primeira escuta</h4>
+                            <p>Conversa inicial para compreender a situação, necessidades e expectativas</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Avaliação e planejamento</h4>
+                            <p>Análise da situação e construção conjunta de um plano de ação</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Encaminhamentos</h4>
+                            <p>Conexão com recursos, serviços e redes de apoio adequados</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Acompanhamento</h4>
+                            <p>Suporte contínuo e ajustes no plano conforme o processo avança</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <div class="testimonials-header">
+                <span>Depoimentos</span>
+                <h2>Histórias que fazem sentido</h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">
+                        "A Ana me ajudou a entender meus direitos e me deu o suporte que eu precisava 
+                        para tomar decisões difíceis. Ela realmente se importa e isso faz toda diferença."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div class="author-info">
+                            <h5>Mariana R.</h5>
+                            <p>São Paulo, SP</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial">
+                    <p class="testimonial-text">
+                        "Profissional competente e humana. Me orientou em um momento muito delicado da minha 
+                        vida com paciência e respeito. Sou muito grato pelo acompanhamento."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">C</div>
+                        <div class="author-info">
+                            <h5>Carlos M.</h5>
+                            <p>São Paulo, SP</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial">
+                    <p class="testimonial-text">
+                        "Encontrei na Ana uma profissional ética e dedicada. Ela me ajudou a acessar benefícios 
+                        que eu não sabia que tinha direito e mudou minha situação."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">J</div>
+                        <div class="author-info">
+                            <h5>Júlia S.</h5>
+                            <p>São Paulo, SP</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial">
+                    <p class="testimonial-text">
+                        "O trabalho da Ana vai além do técnico. Ela me fez sentir acolhida e respeitada em um 
+                        processo que estava sendo muito difícil. Recomendo de coração."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">P</div>
+                        <div class="author-info">
+                            <h5>Paula F.</h5>
+                            <p>São Paulo, SP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="contact">
+        <div class="contact-container">
+            <h2>Vamos conversar?</h2>
+            <p class="contact-intro">
+                Estou disponível para atendimentos presenciais e online. Entre em contato para 
+                agendarmos uma primeira conversa sem compromisso.
+            </p>
+
+            <div class="contact-options">
+                <div class="contact-option">
+                    <div class="contact-icon">📧</div>
+                    <h4>E-mail</h4>
+                    <a href="mailto:ana.silva@email.com">ana.silva@email.com</a>
+                </div>
+
+                <div class="contact-option">
+                    <div class="contact-icon">📱</div>
+                    <h4>Telefone</h4>
+                    <a href="tel:+5511999999999">(11) 99999-9999</a>
+                </div>
+
+                <div class="contact-option">
+                    <div class="contact-icon">💬</div>
+                    <h4>WhatsApp</h4>
+                    <a href="https://wa.me/5511999999999">Iniciar conversa</a>
+                </div>
+            </div>
+
+            <a href="#" class="contact-cta">Agendar atendimento</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>Ana Silva</h3>
+                <p>
+                    Assistente Social - CRESS 12345/SP<br>
+                    Especialista em Direitos Humanos e Políticas Públicas<br>
+                    Atendimento presencial e online
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#abordagem">Abordagem</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Horário</h4>
+                <ul>
+                    <li>Segunda a Sexta</li>
+                    <li>9h às 18h</li>
+                    <li>Agendamento prévio</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Ana Silva - Assistência Social. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll reveal
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .value-item, .testimonial, .step').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
